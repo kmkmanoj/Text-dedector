@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free AI content detector. Paste text to see sentence-level AI probability, get highlighted AI phrases, edit them, and convert AI text into human-like text.">
+    <meta name="propeller" content="YOUR_PROP_ID_HERE">
+    <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_HERE">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="AI Content Detector — Human or AI Text Checker">
+    <meta property="og:description" content="Free AI content detector. Analyze text with sentence-level AI probability detection and conversion to human-like text.">
+    <meta property="og:image" content="https://example.com/ai-detector-og-image.jpg">
+    <meta property="og:url" content="https://example.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="https://example.com">
+    
+    <!-- Preconnect for external domains -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://analytics.google.com">
+    
+    <title>AI Content Detector — Human or AI Text Checker</title>
+    
+    <!-- Inline Critical CSS -->
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #0b6eff;
+            --light-blue: #e6f0ff;
+            --ai-red: #ff5252;
+            --ai-light-red: #ffe6e6;
+            --human-green: #4caf50;
+            --human-light-green: #e8f5e9;
+            --text-dark: #333;
+            --text-gray: #666;
+            --text-light: #888;
+            --border-color: #e0e0e0;
+            --bg-light: #f9f9f9;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-gray);
+            background-color: #fff;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        /* Header */
+        header {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .language-switcher {
+            margin-left: 1.5rem;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--text-gray);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            transition: background-color 0.2s;
+        }
+        
+        .cta-button:hover {
+            background-color: #0056cc;
+            text-decoration: none;
+        }
+        
+        /* Input Section */
+        .input-section {
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        
+        .textarea-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        
+        .char-count {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .file-upload {
+            margin-bottom: 1rem;
+        }
+        
+        .file-upload-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .button-group button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .detect-btn {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .convert-btn {
+            background-color: var(--human-green);
+            color: white;
+        }
+        
+        .reset-btn {
+            background-color: var(--bg-light);
+            color: var(--text-gray);
+            border: 1px solid var(--border-color) !important;
+        }
+        
+        /* Results Section */
+        .results-section {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .score-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            max-width: 300px;
+        }
+        
+        .score-percentage {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ai-score .score-percentage {
+            color: var(--ai-red);
+        }
+        
+        .human-score .score-percentage {
+            color: var(--human-green);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .ai-progress {
+            background-color: var(--ai-red);
+        }
+        
+        .human-progress {
+            background-color: var(--human-green);
+        }
+        
+        .highlighted-output {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .ai-highlight {
+            background-color: var(--ai-light-red);
+            padding: 0.125rem 0.25rem;
+            border-radius: 2px;
+            border: 1px dashed var(--ai-red);
+        }
+        
+        .human-highlight {
+            background-color: var(--human-light-green);
+            padding: 0.125rem 0.25px;
+            border-radius: 2px;
+            border: 1px dashed var(--human-green);
+        }
+        
+        .report-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .download-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* How it Works */
+        .how-it-works ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+        
+        .how-it-works li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .how-it-works li:before {
+            content: "•";
+            color: var(--primary-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        /* SEO Content */
+        .seo-content h2 {
+            margin-top: 2rem;
+        }
+        
+        .seo-content h3 {
+            margin-top: 1.5rem;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: var(--text-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--bg-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        /* Cookie Consent */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .cookie-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .cookie-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .accept-btn {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .reject-btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        /* Ad Placeholders */
+        .ad-placeholder {
+            background-color: var(--bg-light);
+            border: 1px dashed var(--border-color);
+            padding: 1rem;
+            text-align: center;
+            color: var(--text-light);
+            margin: 1.5rem 0;
+        }
+        
+        .sticky-ad {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-light);
+            padding: 0.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            z-index: 999;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .language-switcher {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .score-display {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .score-card {
+                max-width: 100%;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .button-group button {
+                width: 100%;
+            }
+        }
+    </style>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "AI Content Detector",
+      "url": "https://example.com/",
+      "description": "Free AI content detector tool that identifies AI-generated text and helps convert it to human-like writing.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://example.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate is your AI content detector?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our AI detector uses advanced machine learning models trained on millions of human and AI-written text samples. It achieves over 95% accuracy in identifying AI-generated content across various models like GPT-3, GPT-4, and other popular AI writing tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between the free and paid versions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The free version allows up to 15,000 characters per detection with basic features. The paid version offers higher limits (up to 350,000 characters), batch processing, API access, and detailed PDF reports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the tool detect AI content in languages other than English?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, our AI detector supports multiple languages including Spanish, French, German, Italian, Portuguese, and more. However, accuracy is highest for English content as it has the largest training dataset."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Convert to Human feature work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Convert to Human feature uses advanced paraphrasing models to rewrite AI-detected text while preserving the original meaning. It alters sentence structure, replaces AI-telling phrases, and adds more natural variations to make text appear human-written."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text stored when I use the detector?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We prioritize user privacy. Your text is processed in real-time and not stored on our servers after analysis. For paid users, we may temporarily cache content to improve performance but offer options for complete data deletion."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <p>We use cookies to improve your experience and for analytics. By clicking "Accept", you consent to our use of cookies. See our <a href="/privacy" style="color: #fff; text-decoration: underline;">Privacy Policy</a> for details.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn accept-btn" id="acceptCookies">Accept</button>
+                <button class="cookie-btn reject-btn" id="rejectCookies">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">AI Content Detector</a>
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#detect">Detect</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#privacy">Privacy</a></li>
+                </ul>
+            </nav>
+            <select class="language-switcher">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>AI Content Detector — Human or AI Text Checker</h1>
+                <p>Free AI content detector. Paste text to see sentence-level AI probability, get highlighted AI phrases, edit them, and convert AI text into human-like text.</p>
+                <a href="#input-section" class="cta-button">Paste Text & Detect</a>
+            </div>
+        </section>
+
+        <!-- Ad Placeholder -->
+        <div class="container">
+            <div class="ad-placeholder">
+                Advertisement - Propeller Ads Placeholder
+            </div>
+        </div>
+
+        <!-- Input / Detection Panel -->
+        <section id="input-section" class="input-section">
+            <div class="container">
+                <h2>Check Your Text</h2>
+                <p>Paste your text below or upload a file to analyze for AI-generated content</p>
+                
+                <div class="textarea-container">
+                    <textarea id="textInput" placeholder="Paste your text here..."></textarea>
+                    <div class="char-count">0/15,000</div>
+                </div>
+                
+                <div class="file-upload">
+                    <label for="fileUpload" class="file-upload-label">Upload File (.txt, .docx, .pdf)</label>
+                    <input type="file" id="fileUpload" accept=".txt,.docx,.pdf" style="display: none;">
+                </div>
+                
+                <div class="button-group">
+                    <button class="detect-btn" id="detectBtn">Detect AI Content</button>
+                    <button class="convert-btn" id="convertBtn">Convert to Human</button>
+                    <button class="reset-btn" id="resetBtn">Reset</button>
+                </div>
+                
+                <div class="results-section" id="resultsSection">
+                    <div class="score-display">
+                        <div class="score-card ai-score">
+                            <div class="score-percentage" id="aiScore">0%</div>
+                            <div>AI Probability</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill ai-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="score-card human-score">
+                            <div class="score-percentage" id="humanScore">0%</div>
+                            <div>Human Probability</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill human-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Analysis Results</h3>
+                    <div class="highlighted-output" id="highlightedOutput">
+                        <!-- Results will be inserted here by JavaScript -->
+                    </div>
+                    
+                    <div class="report-options">
+                        <button class="download-btn" id="downloadJson">Download JSON Report</button>
+                        <button class="download-btn" id="downloadPdf">Download PDF Report</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2>How It Works</h2>
+                <ul>
+                    <li>We analyze text using Google Gemini (server-side) and a robust classifier to produce sentence-level AI probability.</li>
+                    <li>Highlights show parts likely written by AI. Edit them inline to reduce AI score.</li>
+                    <li>Convert to Human uses a rewrite model to produce a natural, human-like version of AI segments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="container">
+                <h2>Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Sentence-level highlighting</h3>
+                        <p>Precisely identify which sentences were likely AI-generated</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Percentage score</h3>
+                        <p>Get an overall AI probability score for your entire text</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✏️</div>
+                        <h3>Editable highlights</h3>
+                        <p>Edit detected AI text directly to improve your content</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Auto-rewrite</h3>
+                        <p>Convert AI text to human-like content with one click</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📁</div>
+                        <h3>Upload files & batch check</h3>
+                        <p>Support for .txt, .docx, and .pdf file formats</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Multi-language support</h3>
+                        <p>Detect AI content in multiple languages</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h3>PDF report generation</h3>
+                        <p>Download detailed reports of your analysis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Placeholder -->
+        <div class="container">
+            <div class="ad-placeholder">
+                Advertisement - Propeller Ads Placeholder
+            </div>
+        </div>
+
+        <!-- SEO Content -->
+        <section class="seo-content">
+            <div class="container">
+                <h2>Understanding AI Content Detection</h2>
+                <p>In today's digital landscape, distinguishing between human-written and AI-generated content has become increasingly important. Our AI content detector uses advanced algorithms to analyze text and identify patterns characteristic of AI writing models like GPT-3, GPT-4, and other large language models.</p>
+                
+                <h3>Why AI Detection Matters</h3>
+                <p>As AI writing tools become more sophisticated, the ability to detect machine-generated content is crucial for educators, publishers, content managers, and anyone concerned with content authenticity. AI detection helps maintain academic integrity, ensures content originality, and preserves the unique human touch in writing that readers value.</p>
+                
+                <h3>How Our Detection Technology Works</h3>
+                <p>Our AI content detector leverages Google Gemini technology combined with proprietary classification algorithms trained on millions of text samples. The system analyzes various linguistic features including sentence structure, word choice, semantic coherence, and stylistic patterns to determine the likelihood that content was AI-generated.</p>
+                
+                <h3>Applications Across Industries</h3>
+                <p>Educators can use our tool to verify student submissions and maintain academic honesty. Publishers and content managers can ensure the originality of submitted materials. Businesses can authenticate marketing copy, and individuals can verify the authenticity of content they encounter online.</p>
+                
+                <h3>Accuracy and Limitations</h3>
+                <p>While our detector achieves high accuracy rates (over 95% in testing), it's important to understand that no AI detection system is perfect. Very sophisticated AI-generated content or heavily edited AI text may sometimes evade detection. Similarly, highly formal or technical human writing might occasionally be flagged as AI-generated. We continuously improve our algorithms to adapt to evolving AI writing technologies.</p>
+                
+                <h3>The Future of AI Content Detection</h3>
+                <p>As AI writing tools continue to evolve, so too must detection methods. We're committed to staying at the forefront of this technology, regularly updating our detection models and expanding our training datasets to maintain high accuracy rates. Our goal is to provide a reliable tool that helps users navigate the increasingly complex landscape of digital content creation.</p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How accurate is your AI content detector? <span>+</span></div>
+                    <div class="faq-answer">
+                        <p>Our AI detector uses advanced machine learning models trained on millions of human and AI-written text samples. It achieves over 95% accuracy in identifying AI-generated content across various models like GPT-3, GPT-4, and other popular AI writing tools.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What's the difference between the free and paid versions? <span>+</span></div>
+                    <div class="faq-answer">
+                        <p>The free version allows up to 15,000 characters per detection with basic features. The paid version offers higher limits (up to 350,000 characters), batch processing, API access, and detailed PDF reports.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Can the tool detect AI content in languages other than English? <span>+</span></div>
+                    <div class="faq-answer">
+                        <p>Yes, our AI detector supports multiple languages including Spanish, French, German, Italian, Portuguese, and more. However, accuracy is highest for English content as it has the largest training dataset.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How does the Convert to Human feature work? <span>+</span></div>
+                    <div class="faq-answer">
+                        <p>The Convert to Human feature uses advanced paraphrasing models to rewrite AI-detected text while preserving the original meaning. It alters sentence structure, replaces AI-telling phrases, and adds more natural variations to make text appear human-written.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Is my text stored when I use the detector? <span>+</span></div>
+                    <div class="faq-answer">
+                        <p>We prioritize user privacy. Your text is processed in real-time and not stored on our servers after analysis. For paid users, we may temporarily cache content to improve performance but offer options for complete data deletion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="newsletter">
+            <div class="container">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for updates on AI detection technology and tips for creating authentic content.</p>
+                <form id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="cta-button">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">AI Content Detector</div>
+                    <p>Advanced AI detection technology to distinguish human-written from AI-generated content.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#detect">Detection Tool</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#api">API Access</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                        <li><a href="/cookies">Cookie Policy</a></li>
+                        <li><a href="/gdpr">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Twitter" class="social-icon">🐦</a>
+                <a href="#" aria-label="Facebook" class="social-icon">ƒ</a>
+                <a href="#" aria-label="LinkedIn" class="social-icon">in</a>
+                <a href="#" aria-label="Instagram" class="social-icon">📷</a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AI Content Detector. All rights reserved.</p>
+                <p>Contact: <a href="mailto:support@aicontentdetector.com">support@aicontentdetector.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Ad Banner -->
+    <div class="sticky-ad" id="stickyAd">
+        Advertisement - Propeller Ads Sticky Banner
+    </div>
+
+    <!-- Deferred JavaScript -->
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile navigation toggle
+            const navToggle = document.getElementById('navToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (navToggle && mainNav) {
+                navToggle.addEventListener('click', function() {
+                    mainNav.classList.toggle('active');
+                });
+            }
+            
+            // Text input character counter
+            const textInput = document.getElementById('textInput');
+            const charCount = document.querySelector('.char-count');
+            
+            if (textInput && charCount) {
+                textInput.addEventListener('input', function() {
+                    const count = textInput.value.length;
+                    charCount.textContent = `${count.toLocaleString()}/15,000`;
+                    
+                    // Disable if over limit
+                    if (count > 15000) {
+                        charCount.style.color = 'var(--ai-red)';
+                    } else {
+                        charCount.style.color = 'var(--text-light)';
+                    }
+                });
+            }
+            
+            // File upload handling
+            const fileUpload = document.getElementById('fileUpload');
+            
+            if (fileUpload && textInput) {
+                fileUpload.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    // Simple text file handling for demo
+                    if (file.type === 'text/plain') {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            textInput.value = e.target.result;
+                            // Trigger input event to update char count
+                            textInput.dispatchEvent(new Event('input'));
+                        };
+                        reader.readAsText(file);
+                    } else {
+                        alert('For this demo, only .txt files are supported. Please paste your content directly into the text area.');
+                    }
+                });
+            }
+            
+            // FAQ accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isOpen = answer.style.display === 'block';
+                    
+                    // Close all answers
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.style.display = 'none';
+                    });
+                    
+                    document.querySelectorAll('.faq-question span').forEach(span => {
+                        span.textContent = '+';
+                    });
+                    
+                    // Open this answer if it was closed
+                    if (!isOpen) {
+                        answer.style.display = 'block';
+                        this.querySelector('span').textContent = '−';
+                    }
+                });
+            });
+            
+            // Cookie consent banner
+            const cookieConsent = document.getElementById('cookieConsent');
+            const acceptCookies = document.getElementById('acceptCookies');
+            const rejectCookies = document.getElementById('rejectCookies');
+            
+            // Show banner if consent not given
+            if (!localStorage.getItem('cookiesAccepted')) {
+                cookieConsent.style.display = 'block';
+            }
+            
+            if (acceptCookies) {
+                acceptCookies.addEventListener('click', function() {
+                    localStorage.setItem('cookiesAccepted', 'true');
+                    cookieConsent.style.display = 'none';
+                    // Here you would load analytics and ad scripts
+                    loadExternalScripts();
+                });
+            }
+            
+            if (rejectCookies) {
+                rejectCookies.addEventListener('click', function() {
+                    localStorage.setItem('cookiesAccepted', 'false');
+                    cookieConsent.style.display = 'none';
+                });
+            }
+            
+            // Demo detection functionality
+            const detectBtn = document.getElementById('detectBtn');
+            const resultsSection = document.getElementById('resultsSection');
+            const aiScore = document.getElementById('aiScore');
+            const humanScore = document.getElementById('humanScore');
+            const aiProgress = document.querySelector('.ai-progress');
+            const humanProgress = document.querySelector('.human-progress');
+            const highlightedOutput = document.getElementById('highlightedOutput');
+            
+            if (detectBtn && resultsSection) {
+                detectBtn.addEventListener('click', function() {
+                    const text = textInput.value.trim();
+                    
+                    if (text.length < 15) {
+                        alert('Please enter at least 15 characters for analysis.');
+                        return;
+                    }
+                    
+                    if (text.length > 15000) {
+                        alert('Text exceeds the 15,000 character limit for free users.');
+                        return;
+                    }
+                    
+                    // Simulate API call with demo data
+                    simulateDetection(text);
+                });
+            }
+            
+            // Reset functionality
+            const resetBtn = document.getElementById('resetBtn');
+            
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    textInput.value = '';
+                    resultsSection.style.display = 'none';
+                    charCount.textContent = '0/15,000';
+                    charCount.style.color = 'var(--text-light)';
+                });
+            }
+            
+            // Convert to Human functionality
+            const convertBtn = document.getElementById('convertBtn');
+            
+            if (convertBtn) {
+                convertBtn.addEventListener('click', function() {
+                    const text = textInput.value.trim();
+                    
+                    if (text.length < 15) {
+                        alert('Please enter at least 15 characters for conversion.');
+                        return;
+                    }
+                    
+                    if (text.length > 15000) {
+                        alert('Text exceeds the 15,000 character limit for free users.');
+                        return;
+                    }
+                    
+                    // Simulate conversion API call
+                    simulateConversion(text);
+                });
+            }
+            
+            // Download buttons (placeholder functionality)
+            const downloadJson = document.getElementById('downloadJson');
+            const downloadPdf = document.getElementById('downloadPdf');
+            
+            if (downloadJson) {
+                downloadJson.addEventListener('click', function() {
+                    alert('JSON download would be available in the full version. This is a demo.');
+                });
+            }
+            
+            if (downloadPdf) {
+                downloadPdf.addEventListener('click', function() {
+                    alert('PDF download would be available in the full version. This is a demo.');
+                });
+            }
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletterForm');
+            
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    alert(`Thank you for subscribing with ${email}. In a real implementation, this would be sent to our newsletter service.`);
+                    this.reset();
+                });
+            }
+            
+            // Helper function to simulate detection
+            function simulateDetection(text) {
+                // Show loading state
+                detectBtn.textContent = 'Analyzing...';
+                detectBtn.disabled = true;
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    // Generate random scores for demo (in real app, this would come from API)
+                    const aiPercent = Math.floor(Math.random() * 40) + 30; // 30-70%
+                    const humanPercent = 100 - aiPercent;
+                    
+                    // Update scores
+                    aiScore.textContent = `${aiPercent}%`;
+                    humanScore.textContent = `${humanPercent}%`;
+                    aiProgress.style.width = `${aiPercent}%`;
+                    humanProgress.style.width = `${humanPercent}%`;
+                    
+                    // Generate highlighted text
+                    const sentences = text.split(/(?<=[.!?])\s+/);
+                    let highlightedHtml = '';
+                    
+                    sentences.forEach(sentence => {
+                        // Randomly assign as AI or human for demo
+                        const isAI = Math.random() < (aiPercent / 100);
+                        
+                        if (isAI) {
+                            highlightedHtml += `<span class="ai-highlight" contenteditable="true">${sentence}</span> `;
+                        } else {
+                            highlightedHtml += `<span class="human-highlight" contenteditable="true">${sentence}</span> `;
+                        }
+                    });
+                    
+                    highlightedOutput.innerHTML = highlightedHtml;
+                    
+                    // Show results
+                    resultsSection.style.display = 'block';
+                    
+                    // Reset button state
+                    detectBtn.textContent = 'Detect AI Content';
+                    detectBtn.disabled = false;
+                    
+                    // Scroll to results
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                }, 1500);
+            }
+            
+            // Helper function to simulate conversion
+            function simulateConversion(text) {
+                // Show loading state
+                convertBtn.textContent = 'Converting...';
+                convertBtn.disabled = true;
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    // For demo, just show a success message
+                    alert('Conversion completed! In the full version, your text would be rewritten to sound more human-like.');
+                    
+                    // Reset button state
+                    convertBtn.textContent = 'Convert to Human';
+                    convertBtn.disabled = false;
+                }, 1500);
+            }
+            
+            // Function to load external scripts after consent
+            function loadExternalScripts() {
+                // Placeholder for Google Analytics
+                console.log('Loading analytics scripts...');
+                
+                // Placeholder for Propeller Ads
+                console.log('Loading ad scripts...');
+            }
+        });
+    </script>
+    
+    <!-- Propeller Ads Script Placeholder -->
+    <!--
+    <script>
+        // Propeller Ads code would go here after consent
+    </script>
+    -->
+</body>
+</html>
